@@ -1,0 +1,19 @@
+# data are downloaded separately (CAMELS-NZ, CC BY 4.0), never committed
+/data/
+*.zip
+*.nc
+# python
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData

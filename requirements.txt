@@ -1,0 +1,13 @@
+# Runtime
+numpy>=2.0,<3
+scipy>=1.13,<2
+pandas>=2.2,<4
+matplotlib>=3.9,<4
+# Tests
+pytest>=8,<10
+properscoring>=0.1
+# Notebooks
+jupyterlab>=4,<5
+jupytext>=1.16,<2
+nbclient>=0.10,<1
+ipykernel>=6,<8
