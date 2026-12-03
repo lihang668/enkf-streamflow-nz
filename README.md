@@ -121,7 +121,7 @@ tools/               build and check the notebooks
 
 ## Catchment selection
 
-All 369 CAMELS-NZ catchments were screened with fixed criteria (flow data available, natural flow, no snow or lake influence, rating curve flagged reliable, 100 to 1000 km2, less than 10% missing flow in 1990-2023, plausible runoff ratio), which left 69. GR4J was calibrated (1995-2009, KGE) and validated (2010-2023) on a shortlist of 15. Hangaroa was chosen for an adequate fit (validation KGE 0.71) and because Cyclone Gabrielle falls in the validation period with usable flow data.
+All 369 CAMELS-NZ catchments were screened in code with fixed criteria (flow data available, natural flow, no snow or lake influence, rating curve flagged reliable, 100 to 1000 km2, less than 10% missing flow in 1990-2023, plausible runoff ratio), which left 69 (`enkfnz.selection.screen`; result in `results/tables/02_screened_catchments.csv`). From these, a shortlist of 15 was picked by hand by region, not by a further automatic filter: the eastern North Island (where ENSO has a strong influence and Cyclone Gabrielle struck), the Canterbury foothills, and the West Coast and north-west Nelson. GR4J was calibrated (1995-2009, KGE) and validated (2010-2023) on these 15 (`enkfnz.selection.calibration_check`; result in `results/tables/02_calibration_check.csv`). Both steps are run by `scripts/02_catchments.py`, and notebook 09 walks through them. Hangaroa was chosen for an adequate fit (validation KGE 0.71) and because Cyclone Gabrielle falls in the validation period with usable flow data.
 
 ## R cross-checks
 
