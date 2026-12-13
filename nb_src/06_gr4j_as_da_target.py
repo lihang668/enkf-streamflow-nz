@@ -166,6 +166,6 @@ print(ev.round(1))
 # and if it happens often, consider a transformed variable (for example a logit of S/X1).
 # </details>
 #
-# **In one sentence:** *Streamflow is not a stored state in GR4J, so I augment the state with the
-# model-predicted flow and compute the gain from ensemble cross-covariances; updated stores are clipped
+# **Summary.** *Streamflow is not a stored state in GR4J, so the state is augmented with the
+# model-predicted flow and the gain comes from ensemble cross-covariances; updated stores are clipped
 # to physical bounds and the clipping rate is reported.*

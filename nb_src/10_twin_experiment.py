@@ -305,10 +305,9 @@ rob.to_csv(tables_dir() / "10_twin_robustness.csv")
 #   because flood-time buffers are large and well correlated with Q. Near
 #   zero the ensemble is skewed, which is where the clips come from.
 #
-# **In one sentence:** *In a twin experiment on a New Zealand catchment, updating only GR4J's two
-# stores gave a modest gain over open loop, while also updating the unit-hydrograph buffers cut the
-# 1-day forecast error by about a third, because in a flood the water already on its way sits in
-# the routing buffers, not in the stores.*
+# **Summary.** *In the twin experiment, updating only GR4J's two stores gives a modest gain over
+# open loop, while also updating the unit-hydrograph buffers cuts the 1-day forecast error by about a
+# third: in a flood, the water already on its way sits in the routing buffers, not in the stores.*
 #
 # ## Self-check
 # <details><summary>1. Why score Q_prior and not the flow after the update?</summary>

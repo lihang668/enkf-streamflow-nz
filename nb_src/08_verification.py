@@ -101,6 +101,6 @@ fig.tight_layout()
 # the simplest forecast?).
 # </details>
 #
-# **In one sentence:** *I verify ensembles with CRPS and its skill score against open loop and
-# persistence, plus rank histograms and reliability diagrams, because a forecast must be calibrated
+# **Summary.** *Ensembles are verified with the CRPS and its skill score against open loop and
+# persistence, plus rank histograms and reliability diagrams, because a forecast should be calibrated
 # and as sharp as possible.*

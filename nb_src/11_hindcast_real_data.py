@@ -358,10 +358,10 @@ tab.to_csv(tables_dir() / "11_parameter_groups.csv")
 # Cannot claim: operational skill (the rain was known), skill at other
 # catchments, or anything about sub-daily timing.
 #
-# **In one sentence:** *On a New Zealand catchment, an EnKF updating GR4J's stores cut the CRPS of 1-7
-# day streamflow hindcasts by 14 to 28% against open loop, with observed rain. The twin experiment said
-# updating the routing buffers was key; real data showed one-day timing errors make that harmful on
-# average, though it was the best option for Cyclone Gabrielle's peak.*
+# **Summary.** *With real data, updating GR4J's stores lowers the CRPS of 1-7 day hindcasts with
+# observed rain by 14 to 28% against open loop. Updating the routing buffers as well, the key step in
+# the twin experiment, is worse on average because of one-day timing errors, though it gives the best
+# forecast of Cyclone Gabrielle's peak.*
 #
 # ## Self-check
 # <details><summary>1. Why must any skill from these hindcasts be called an upper bound?</summary>

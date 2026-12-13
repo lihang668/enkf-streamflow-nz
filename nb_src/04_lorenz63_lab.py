@@ -173,5 +173,5 @@ for label, kw in experiments.items():
 # RMSE: overconfident (collapse, divergence). Far above: underconfident.
 # </details>
 #
-# **In one sentence:** *In a Lorenz-63 twin experiment I swept ensemble size and inflation and saw
-# spread collapse and filter divergence when the ensemble was small and not inflated.*
+# **Summary.** *With a small ensemble and no inflation, the spread collapses and the filter stops
+# listening to the observations (filter divergence); a larger ensemble or inflation keeps it working.*
