@@ -35,7 +35,7 @@ from .data import CamelsNZ, NoFlowDataError
 from .gr4j import simulate
 from .verify import kge, log_nse, nse
 
-__all__ = ["series_stats", "screen", "calibration_check"]
+__all__ = ["series_stats", "screen", "calibration_check", "calibration_check_pdm"]
 
 
 def series_stats(ds: CamelsNZ, start: str = "1990-01-01", end: str = "2023-12-31") -> pd.DataFrame:
@@ -114,5 +114,38 @@ def calibration_check(ds: CamelsNZ, station_ids, maxiter: int = 60, seed: int = 
             "kge_val": kge(q[v].values, full.Q[v].values),
             "nse_val": nse(q[v].values, full.Q[v].values),
             "lognse_val": log_nse(q[v].values, full.Q[v].values),
+        })
+    return pd.DataFrame(rows).set_index("sid")
+
+
+def calibration_check_pdm(ds: CamelsNZ, station_ids, maxiter: int = 60, seed: int = 0) -> pd.DataFrame:
+    """Same as `calibration_check`, for the PDM (seven free parameters).
+
+    Same periods, objective (KGE), optimiser settings and warm-up, so the
+    scores can be compared with the GR4J table one to one. Also flags
+    parameters that end on a search bound.
+    """
+    from .calibrate import PDM_BOUNDS, calibrate_pdm
+    from .pdm import simulate as simulate_pdm
+
+    rows = []
+    for sid in station_ids:
+        df = ds.load_daily(sid)
+        cal = df.loc["1994-01-01":"2009-12-31"]
+        p, k_cal = calibrate_pdm(cal.P.values, cal.E.values, cal.Q.values,
+                                 warmup=365, maxiter=maxiter, seed=seed)
+        full = df.loc["1994-01-01":"2023-12-31"]
+        q = pd.Series(simulate_pdm(full.P.values, full.E.values, p), index=full.index)
+        v = slice("2010-01-01", "2023-12-31")
+        at_bound = [k for k, (lo, hi, _) in PDM_BOUNDS.items()
+                    if np.isclose(getattr(p, k), lo, rtol=1e-3) or np.isclose(getattr(p, k), hi, rtol=1e-3)]
+        rows.append({
+            "sid": sid, "name": ds.attributes().loc[sid, "name"],
+            **{k: getattr(p, k) for k in PDM_BOUNDS},
+            "kge_cal": k_cal,
+            "kge_val": kge(q[v].values, full.Q[v].values),
+            "nse_val": nse(q[v].values, full.Q[v].values),
+            "lognse_val": log_nse(q[v].values, full.Q[v].values),
+            "at_bound": " ".join(at_bound),
         })
     return pd.DataFrame(rows).set_index("sid")
